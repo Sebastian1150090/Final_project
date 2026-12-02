@@ -9,11 +9,11 @@
 
 #include "observations.h" // Brings in the struct and the function prototypes
 #include "utils.h" // Brings in the reusable pressAnyKey pause
-#include <iostream> // Provides cin and cout
-#include <iomanip> // Provides fixed and setprecision
-#include <sstream> // Provides istringstream for checking one whole line
-#include <string> // Provides string and getline
-using namespace std; // Lets us write cout instead of std::cout
+#include <iostream> 
+#include <iomanip> 
+#include <sstream> 
+#include <string> 
+using namespace std; 
 
 void selectionSort(double values[], int count); // Sorts the values from smallest to largest
 double calculateMedian(const double sortedValues[], int count); // Finds the middle value of sorted values
