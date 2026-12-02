@@ -1,23 +1,25 @@
 /*
  * Course: COEN 2210 - Introduction to Programming
- * Name: [Sebastian A. Feliciano] and [Jazer Ramos Muniz]
+ * Name: [Sebastian A. Feliciano]
+ * Partner: [Jazer Ramos Muniz]
  * Project: Final Project - Swing State County Results
  * Description: [A menu-driven program that loads, edits, searches, and analyzes county observations.]
  * Due Date: [12/2/2026]
  */
 
-#include "observations.h" 
-#include "utils.h" 
-#include <iostream> 
-#include <iomanip>
-#include <sstream>
-#include <string>
-using namespace std; 
+#include "observations.h" // Brings in the struct and the function prototypes
+#include "utils.h" // Brings in the reusable pressAnyKey pause
+#include <iostream> // Provides cin and cout
+#include <iomanip> // Provides fixed and setprecision
+#include <sstream> // Provides istringstream for checking one whole line
+#include <string> // Provides string and getline
+using namespace std; // Lets us write cout instead of std::cout
 
 void selectionSort(double values[], int count); // Sorts the values from smallest to largest
 double calculateMedian(const double sortedValues[], int count); // Finds the middle value of sorted values
 void displayModes(const double sortedValues[], int count); // Prints the most repeated value or values
 bool isWholeNumber(const string &text, int &value); // Accepts the text only when it is one whole number
+void showHistogram(const Observation data[], int capacity); // Option 9: counts dem_share in 10-point ranges
 
 int main() { // Starts the program
     Observation data[CAPACITY]; // Stores up to 100 county observations
@@ -29,21 +31,21 @@ int main() { // Starts the program
     bool done = false; // Controls the menu loop
 
     while (!done) {
-        cout << "\nCoRe Data Analyzer APPLICATION\n";
+        cout << "\nCoRe Data Analyzer APPLICATION\n"; // Shows the title
         cout << "--------------------------\n";
-        cout << "1. Display Data Frame\n"; 
-        cout << "2. Display an observation\n";
-        cout << "3. Add an observation\n"; 
-        cout << "4. Delete an observation\n";
-        cout << "5. Find observation by state\n";
-        cout << "6. Find observation by county\n"; 
-        cout << "7. Save observation to file\n"; 
-        cout << "8. Load observation from file\n"; 
-        cout << "9. Create Histogram (Bonus)\n";
-        cout << "10. Calculate Measures of Central Tendency\n"; 
-        cout << "11. Exit application\n"; 
+        cout << "1. Display Data Frame\n"; // Shows option 1
+        cout << "2. Display an observation\n"; // Shows option 2
+        cout << "3. Add an observation\n"; // Shows option 3
+        cout << "4. Delete an observation\n"; // Shows option 4
+        cout << "5. Find observation by state\n"; // Shows option 5
+        cout << "6. Find observation by county\n"; // Shows option 6
+        cout << "7. Save observation to file\n"; // Shows option 7
+        cout << "8. Load observation from file\n"; // Shows option 8
+        cout << "9. Create Histogram (Bonus)\n"; // Shows option 9
+        cout << "10. Calculate Measures of Central Tendency\n"; // Shows option 10
+        cout << "11. Exit application\n"; // Shows option 11
         cout << "--------------------------\n";
-        cout << "Enter option number: "; 
+        cout << "Enter option number: "; // Asks for a menu option
 
         if (!getline(cin, line)) { // Stops the program when input ends
             break;
@@ -125,8 +127,8 @@ int main() { // Starts the program
                 cout << "---------------------------------------------------\n";
                 pressAnyKey("");
                 break; // Leaves the switch
-            case 9: // Histogram is not built yet
-                cout << "Not implemented\n"; // Says it is not done
+            case 9: // Shows the histogram
+                showHistogram(data, CAPACITY); // Draws the dem_share ranges
                 break; // Leaves the switch
             case 10: { // Calculates mean, median, and mode for one column
                 cout << "\nMEASURES OF CENTRAL TENDENCY BY COLUMN\n";
@@ -263,4 +265,38 @@ void displayModes(const double sortedValues[], int count) { // Prints the most r
         }
     }
     cout << '\n'; // Ends the mode line
+}
+
+void showHistogram(const Observation data[], int capacity) { // Counts dem_share in 10-point ranges and draws stars
+    int bins[10] = {0}; // Counts the observations in each range, 0-9 up to 90-100
+    int total = 0; // Counts all occupied observations
+
+    for (int i = 0; i < capacity; i++) { // Checks every slot
+        if (!data[i].isEmpty) { // Only occupied slots
+            int bin = static_cast<int>(data[i].demShare / 10); // Picks the range from the share
+            if (bin > 9) { // A share of exactly 100 goes in the last range
+                bin = 9;
+            }
+            bins[bin]++; // Counts this observation in its range
+            total++; // Counts it in the total
+        }
+    }
+
+    cout << "\nHISTOGRAM OF DEM_SHARE\n---------------------------------------------------\n";
+    if (total == 0) { // Nothing to draw
+        cout << "The Data Frame is empty!\n";
+    } else {
+        for (int b = 0; b < 10; b++) { // One line for each range
+            int low = b * 10; // First value in the range
+            int high = (b == 9) ? 100 : low + 9; // Last value in the range
+            string label = to_string(low) + "-" + to_string(high); // Text such as 10-19
+            cout << left << setw(9) << label << "| "; // Prints the label in a fixed-width column
+            for (int k = 0; k < bins[b]; k++) { // One star for each observation
+                cout << '*';
+            }
+            cout << " " << bins[b] << '\n'; // Shows the count at the end
+        }
+    }
+    cout << "---------------------------------------------------\n";
+    pressAnyKey(""); // Waits for Enter
 }
