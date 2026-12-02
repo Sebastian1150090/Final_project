@@ -67,7 +67,7 @@ The menu has 11 options:
 6. Find observations by county
 7. Save observation to file
 8. Load observation from file
-9. Create Histogram (Bonus; not implemented yet)
+9. Create Histogram (Bonus; counts dem_share in 10-point ranges)
 10. Calculate Measures of Central Tendency (mean, median, and mode for `total_votes`, `dem_votes`, `rep_votes`, or `dem_share`)
 11. Exit application
 

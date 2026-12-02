@@ -6,11 +6,11 @@
  * Due Date: [12/2/2026]
  */
 
-#include "observations.h" // Brings in the struct and the prototypes
-#include <iostream> // Provides cin and cout
-#include <iomanip> // Provides setw, fixed, and setprecision
-#include <string> // Provides string and getline
-using namespace std; // Lets us write cout instead of std::cout
+#include "observations.h" 
+#include <iostream> 
+#include <iomanip> 
+#include <string> 
+using namespace std; 
 
 void printHeader() { // Prints the column names of the table
     cout << left << setw(5) << "ID" << setw(7) << "STATE" << setw(22) << "COUNTY"
@@ -36,7 +36,7 @@ void printFooter() { // Prints the line that closes the table
 }
 
 void displayDataFrame(const Observation data[], int capacity) {
-    int occupied = 0; // Counts the observations that are stored
+    int occupied = 0; 
     for (int i = 0; i < capacity; i++) { // Checks every slot
         if (!data[i].isEmpty) {
             occupied++;
@@ -90,7 +90,7 @@ void findByCounty(const Observation data[], int capacity) {
     getline(cin, county); // Reads the whole county name, including spaces
     cout << "---------------------------------------------------\n";
 
-    int matches = 0; // Counts the observations that match
+    int matches = 0;
     for (int i = 0; i < capacity; i++) { // Checks every slot
         if (!data[i].isEmpty && data[i].county == county) { // Occupied slot with the same county
             if (matches == 0) { // Prints the header before the first match

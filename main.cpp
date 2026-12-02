@@ -23,29 +23,29 @@ void showHistogram(const Observation data[], int capacity); // Option 9: counts 
 
 int main() { // Starts the program
     Observation data[CAPACITY]; // Stores up to 100 county observations
-    int count = 0; // Counts how many observations are occupied
-    int choice = 0; // Stores the menu option
-    int id = 0; // Stores an ID typed by the user
-    bool found = false; // Tells us if an ID was found
+    int count = 0; 
+    int choice = 0; 
+    int id = 0; 
+    bool found = false; 
     string line; // Stores one whole line typed by the user
-    bool done = false; // Controls the menu loop
+    bool done = false;
 
     while (!done) {
-        cout << "\nCoRe Data Analyzer APPLICATION\n"; // Shows the title
+        cout << "\nCoRe Data Analyzer APPLICATION\n"; 
         cout << "--------------------------\n";
-        cout << "1. Display Data Frame\n"; // Shows option 1
-        cout << "2. Display an observation\n"; // Shows option 2
-        cout << "3. Add an observation\n"; // Shows option 3
-        cout << "4. Delete an observation\n"; // Shows option 4
-        cout << "5. Find observation by state\n"; // Shows option 5
-        cout << "6. Find observation by county\n"; // Shows option 6
-        cout << "7. Save observation to file\n"; // Shows option 7
-        cout << "8. Load observation from file\n"; // Shows option 8
-        cout << "9. Create Histogram (Bonus)\n"; // Shows option 9
-        cout << "10. Calculate Measures of Central Tendency\n"; // Shows option 10
-        cout << "11. Exit application\n"; // Shows option 11
+        cout << "1. Display Data Frame\n"; 
+        cout << "2. Display an observation\n"; 
+        cout << "3. Add an observation\n"; 
+        cout << "4. Delete an observation\n"; 
+        cout << "5. Find observation by state\n"; 
+        cout << "6. Find observation by county\n"; 
+        cout << "7. Save observation to file\n"; 
+        cout << "8. Load observation from file\n"; 
+        cout << "9. Create Histogram (Bonus)\n"; 
+        cout << "10. Calculate Measures of Central Tendency\n"; 
+        cout << "11. Exit application\n"; 
         cout << "--------------------------\n";
-        cout << "Enter option number: "; // Asks for a menu option
+        cout << "Enter option number: "; 
 
         if (!getline(cin, line)) { // Stops the program when input ends
             break;
@@ -73,14 +73,14 @@ int main() { // Starts the program
                 cout << "---------------------------------------------------\n";
                 for (int i = 0; i < CAPACITY; i++) { // Checks every slot
                     if (!data[i].isEmpty && data[i].id == id) { // Only occupied slots with this ID
-                        cout << "ID : " << data[i].id << '\n'; // Shows the ID
-                        cout << "STATE : " << data[i].state << '\n'; // Shows the state
-                        cout << "COUNTY : " << data[i].county << '\n'; // Shows the county
-                        cout << "TOTAL V : " << data[i].totalVotes << '\n'; // Shows total votes
-                        cout << "DEM VOTES : " << data[i].demVotes << '\n'; // Shows Democratic votes
-                        cout << "REP VOTES : " << data[i].repVotes << '\n'; // Shows Republican votes
-                        cout << "DEM SHARE : " << fixed << setprecision(2) << data[i].demShare << '\n'; // Shows the share
-                        found = true; // Remembers that we found it
+                        cout << "ID : " << data[i].id << '\n'; 
+                        cout << "STATE : " << data[i].state << '\n'; 
+                        cout << "COUNTY : " << data[i].county << '\n'; 
+                        cout << "TOTAL V : " << data[i].totalVotes << '\n'; 
+                        cout << "DEM VOTES : " << data[i].demVotes << '\n'; 
+                        cout << "REP VOTES : " << data[i].repVotes << '\n'; 
+                        cout << "DEM SHARE : " << fixed << setprecision(2) << data[i].demShare << '\n'; 
+                        found = true; 
                     }
                 }
                 if (!found) { // Checks if nothing matched
@@ -88,23 +88,23 @@ int main() { // Starts the program
                 }
                 cout << "---------------------------------------------------\n";
                 pressAnyKey("");
-                break; // Leaves the switch
+                break; 
             case 3: // Adds a new observation
                 addObservation(data, CAPACITY, count); // Asks for the data and stores it
                 pressAnyKey("");
-                break; // Leaves the switch
+                break; 
             case 4: // Deletes one observation
                 deleteObservation(data, CAPACITY, count); // Empties the chosen slot
                 pressAnyKey("");
-                break; // Leaves the switch
+                break; 
             case 5: // Finds observations by state
                 findByState(data, CAPACITY); // Prints every match
                 pressAnyKey("");
-                break; // Leaves the switch
+                break; 
             case 6: // Finds observations by county
                 findByCounty(data, CAPACITY); // Prints every match
                 pressAnyKey("");
-                break; // Leaves the switch
+                break; 
             case 7: // Saves to the file
                 cout << "\nSAVING TO FILE\n";
                 cout << "---------------------------------------------------\n";
@@ -115,7 +115,7 @@ int main() { // Starts the program
                 }
                 cout << "---------------------------------------------------\n";
                 pressAnyKey("");
-                break; // Leaves the switch
+                break; 
             case 8: // Loads from the file
                 cout << "\nLOADING FROM FILE\n";
                 cout << "---------------------------------------------------\n";
@@ -126,10 +126,10 @@ int main() { // Starts the program
                 }
                 cout << "---------------------------------------------------\n";
                 pressAnyKey("");
-                break; // Leaves the switch
+                break; 
             case 9: // Shows the histogram
                 showHistogram(data, CAPACITY); // Draws the dem_share ranges
-                break; // Leaves the switch
+                break; 
             case 10: { // Calculates mean, median, and mode for one column
                 cout << "\nMEASURES OF CENTRAL TENDENCY BY COLUMN\n";
                 cout << "---------------------------------------------------\n";
@@ -176,14 +176,14 @@ int main() { // Starts the program
                 }
                 cout << "---------------------------------------------------\n";
                 pressAnyKey("");
-                break; // Leaves the switch
+                break; 
             }
             case 11: // Ends the program
                 done = true; // Stops the menu loop
-                break; // Leaves the switch
+                break; 
             default: // Runs for any other input
                 pressAnyKey("Invalid option!"); // Pauses after an invalid menu selection
-                break; // Leaves the switch
+                break; 
         }
     }
 

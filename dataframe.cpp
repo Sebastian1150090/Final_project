@@ -7,12 +7,12 @@
  */
 
 #include "observations.h" // Brings in the struct and the prototypes
-#include <iostream> // Provides cin and cout
-#include <iomanip> // Provides fixed and setprecision
-#include <sstream> // Provides istringstream for checking input
-#include <fstream> // Provides ifstream and ofstream
-#include <cstdlib> // Provides exit, used only when the input ends
-using namespace std; // Lets us write cout instead of std::cout
+#include <iostream> 
+#include <iomanip> 
+#include <sstream> 
+#include <fstream> 
+#include <cstdlib> 
+using namespace std; 
 
 int findIndexById(const Observation data[], int capacity, int id) { // Finds an occupied slot by its ID
     for (int i = 0; i < capacity; i++) { // Checks every slot
@@ -25,7 +25,7 @@ int findIndexById(const Observation data[], int capacity, int id) { // Finds an 
 
 bool parseWholeInt(const string &text, int &value) { // Accepts the text only when it is one whole number
     istringstream in(text); // Reads from the text
-    int number = 0; // Stores the number we find
+    int number = 0; 
     if (!(in >> number)) { // Fails when the text does not start with a number
         return false;
     }
@@ -39,7 +39,7 @@ bool parseWholeInt(const string &text, int &value) { // Accepts the text only wh
 
 bool parseDecimal(const string &text, double &value) { // Accepts the text only when it is one decimal number
     istringstream in(text); // Reads from the text
-    double number = 0.0; // Stores the number we find
+    double number = 0.0; 
     if (!(in >> number)) { // Fails when the text does not start with a number
         return false;
     }
@@ -53,7 +53,7 @@ bool parseDecimal(const string &text, double &value) { // Accepts the text only 
 
 int readWholeNumber(const string &prompt, bool mustBeZeroOrMore) { // Asks until the user types a valid whole number
     string line; // Stores the whole line typed
-    int value = 0; // Stores the accepted number
+    int value = 0; 
     while (true) {
         cout << prompt; // Shows the prompt
         if (!getline(cin, line)) { // Stops the program if input ends
@@ -72,7 +72,7 @@ int readWholeNumber(const string &prompt, bool mustBeZeroOrMore) { // Asks until
 
 double readShare(const string &prompt) { // Asks until the user types a number from 0 to 100
     string line; // Stores the whole line typed
-    double value = 0.0; // Stores the accepted share
+    double value = 0.0; 
     while (true) {
         cout << prompt; // Shows the prompt
         if (!getline(cin, line)) { // Stops the program if input ends
@@ -103,7 +103,7 @@ void addObservation(Observation data[], int capacity, int &count) {
     cout << "\nADDING AN OBSERVATION\n"; // Shows the section title
     cout << "---------------------------------------------------\n"; // Separates the title from the input
 
-    int slot = -1; // Stores the first empty slot
+    int slot = -1; 
     for (int i = 0; i < capacity; i++) { // Checks every slot
         if (data[i].isEmpty) { // Found a free slot
             slot = i; // Saves its position
@@ -113,7 +113,7 @@ void addObservation(Observation data[], int capacity, int &count) {
     if (slot == -1) { // No free slot is left
         cout << "Your Data frame is full!\n"; // Explains the problem
         cout << "---------------------------------------------------\n";
-        return; // Does not ask for any data
+        return; 
     }
 
     Observation candidate; // Holds the new observation until every field is valid
@@ -121,7 +121,7 @@ void addObservation(Observation data[], int capacity, int &count) {
     if (findIndexById(data, capacity, candidate.id) != -1) { // Checks for a duplicate ID
         cout << "An observation with ID " << candidate.id << " already exists. No observation was added.\n";
         cout << "---------------------------------------------------\n";
-        return; // Stops before asking for the other fields
+        return; 
     }
     candidate.state = readText("Enter state : "); // Reads the state
     candidate.county = readText("Enter county : "); // Reads the county, including spaces
